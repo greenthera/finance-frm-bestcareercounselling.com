@@ -1,0 +1,194 @@
+const grid = document.querySelector('#semesters');
+const buttons = [...document.querySelectorAll('.legend button')];
+const status = document.querySelector('#legend-status');
+
+buttons.forEach(button => {
+  const domain = button.dataset.domain;
+  const count = grid.querySelectorAll(`li[data-domain="${domain}"]`).length;
+  button.querySelector('.count').textContent = count;
+
+  button.addEventListener('click', () => {
+    const turningOn = button.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+
+    if (turningOn) {
+      button.setAttribute('aria-pressed', 'true');
+      grid.dataset.focus = domain;
+      const name = button.firstChild.textContent.trim();
+      status.textContent = `Highlighting ${count} ${name.toLowerCase()} modules.`;
+    } else {
+      delete grid.dataset.focus;
+      status.textContent = 'Showing all modules.';
+    }
+  });
+});
+
+/* ============================================================
+   Enquiry form → Google Form → Google Sheet
+   ============================================================ */
+const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSft6EJZs-0g2r5Nha8I4rHElvhFc0iHgmi0MZ-bM16XTpzjzA/formResponse";
+const FORM_FIELDS = {
+  name:          "entry.36945998",   // Full Name
+  mobile:        "entry.1860565201", // Mobile Number
+  email:         "entry.880661021",  // Email Address
+  qualification: "entry.914834201",  // Graduation
+  source:        "entry.1607020955", // Source (UTM / ad / referrer)
+  page:          "entry.681152426",  // Page URL
+  consent:       "entry.1267215537"  // Consent
+};
+
+const WHATSAPP_NUMBER = "918758175187"; // country code + number, digits only
+
+const form = document.getElementById('enqForm');
+const submitBtn = document.getElementById('submitBtn');
+const formMsg = document.getElementById('formMsg');
+const consentBox = document.getElementById('consent');
+const mobileInput = document.getElementById('mobile');
+const BTN_TEXT = submitBtn.textContent;
+let sending = false;
+
+// The button only works once the T&C box is ticked
+const syncButton = () => { if (!sending) submitBtn.disabled = !consentBox.checked; };
+consentBox.addEventListener('change', syncButton);
+syncButton(); // covers a browser that restores the tick on reload
+
+mobileInput.addEventListener('input', () => {
+  mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+});
+
+const checks = {
+  name:          el => el.value.trim().length >= 2,
+  mobile:        el => /^[6-9]\d{9}$/.test(el.value.trim()),
+  email:         el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
+  qualification: el => el.value !== '',
+  consent:       el => el.checked
+};
+
+function setInvalid(input, invalid) {
+  input.classList.toggle('bad', invalid);
+  input.setAttribute('aria-invalid', String(invalid));
+  input.closest('.field').classList.toggle('show-err', invalid);
+}
+
+function validate() {
+  let firstBad = null;
+  for (const id in checks) {
+    const input = document.getElementById(id);
+    const invalid = !checks[id](input);
+    setInvalid(input, invalid);
+    if (invalid && !firstBad) firstBad = input;
+  }
+  if (firstBad) firstBad.focus();
+  return !firstBad;
+}
+
+// Clear an error as soon as the field becomes valid
+Object.keys(checks).forEach(id => {
+  const input = document.getElementById(id);
+  const evt = (input.tagName === 'SELECT' || input.type === 'checkbox') ? 'change' : 'input';
+  input.addEventListener(evt, () => { if (checks[id](input)) setInvalid(input, false); });
+});
+
+function getSource() {
+  const p = new URLSearchParams(location.search);
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .filter(k => p.get(k))
+    .map(k => `${k}=${p.get(k)}`);
+  if (utm.length) return utm.join(' | ');
+  if (p.get('fbclid')) return 'Facebook / Instagram (fbclid)';
+  if (p.get('gclid')) return 'Google Ads (gclid)';
+  if (document.referrer) {
+    try { return 'Referrer: ' + new URL(document.referrer).hostname; } catch (_) {}
+  }
+  return 'Direct';
+}
+
+// Google doesn't let another site read the reply ("no-cors"),
+// so success means the request reached Google.
+function sendToGoogleForm(lead) {
+  const body = new URLSearchParams();
+  for (const key in FORM_FIELDS) {
+    if (FORM_FIELDS[key]) body.append(FORM_FIELDS[key], lead[key]);
+  }
+  const request = fetch(GOOGLE_FORM_ACTION, { method: 'POST', mode: 'no-cors', body });
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000));
+  return Promise.race([request, timeout]);
+}
+
+function showMessage(type, text) {
+  formMsg.className = `form-msg ${type}`;
+  formMsg.textContent = text;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sending) return;
+  formMsg.className = 'form-msg';
+  formMsg.textContent = '';
+  if (form.querySelector('.hp').value) return; // bot trap
+  if (!validate()) return;
+
+  if (!GOOGLE_FORM_ACTION) {
+    showMessage('fail', 'This form is not connected yet. Call or WhatsApp +91 87581 75187 for programme details.');
+    return;
+  }
+
+  const lead = {
+    name: document.getElementById('name').value.trim(),
+    mobile: '+91' + mobileInput.value.trim(),
+    email: document.getElementById('email').value.trim(),
+    qualification: document.getElementById('qualification').value,
+    source: getSource(),
+    page: location.origin + location.pathname,
+    consent: 'Agreed to T&C and marketing contact on ' +
+      new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+  };
+
+  const waText =
+    'Hi, I want details about the PGDM in Applied Finance + FRM® + EY programme.\n' +
+    'Name: ' + lead.name + '\n' +
+    'Mobile: ' + lead.mobile + '\n' +
+    'Email: ' + lead.email + '\n' +
+    'Graduation: ' + lead.qualification;
+  const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waText);
+
+  // Open the tab now, inside the click, so browsers don't block it as a popup.
+  // It shows a short note until the enquiry is saved, then switches to WhatsApp.
+  let waWin = null;
+  try {
+    waWin = window.open('', '_blank');
+    if (waWin) {
+      waWin.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening WhatsApp…</title><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#142230"><p>Opening WhatsApp…</p></body>');
+      waWin.document.close();
+    }
+  } catch (_) { waWin = null; }
+
+  sending = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+
+  try {
+    await sendToGoogleForm(lead);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'generate_lead', form_name: 'pgdm_frm_enquiry' });
+
+    if (waWin && !waWin.closed) waWin.location.href = waUrl;
+
+    // Swap the form for the thank-you panel
+    document.getElementById('doneTitle').textContent = `Thank you, ${lead.name.split(' ')[0]}!`;
+    document.getElementById('doneWa').href = waUrl;
+    form.reset();
+    form.hidden = true;
+    const done = document.getElementById('enqDone');
+    done.hidden = false;
+    done.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.getElementById('doneTitle').focus({ preventScroll: true });
+  } catch (_) {
+    if (waWin && !waWin.closed) waWin.close();
+    showMessage('fail', "Your details weren't sent. Check your internet connection and tap Get Programme Details again.");
+  } finally {
+    sending = false;
+    submitBtn.textContent = BTN_TEXT;
+    syncButton();
+  }
+});
