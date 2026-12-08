@@ -405,11 +405,10 @@ h1 { margin-top: 1rem; }
   .stages { column-gap: 2rem; }
   .semesters { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
 }
-}
 @media (max-width: 760px) {
   .strip-long { display: none; }
-  .stages { grid-template-columns: 1fr; gap: 2rem; }
   .strip-short { display: inline; }
+  .stages { grid-template-columns: 1fr; gap: 2rem; }
   .topbar { font-size: .8125rem; }
   .topbar .wrap { gap: .6rem; padding-block: .5rem; }
   .facts { grid-template-columns: 1fr 1fr; }
