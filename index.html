@@ -89,7 +89,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
@@ -97,6 +97,7 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
@@ -143,31 +144,34 @@
       </div>
     </section>
 
-    <div class="wrap">
-      <dl class="facts">
-        <div><dt>Batch</dt><dd>2027–2029</dd></div>
-        <div><dt>Format</dt><dd>Full-time, on campus</dd></div>
-        <div><dt>Cohort</dt><dd>60 students</dd></div>
-        <div><dt>Study abroad</dt><dd>Immersion in Dubai</dd></div>
+    <div class="programme-strip">
+      <dl class="wrap facts" aria-label="Programme format and cohort">
+        <div><dt>Full-time, on campus</dt><dd>2 years</dd></div>
+        <div><dt>Cohort size</dt><dd>60 students</dd></div>
+        <div><dt>International study immersion</dt><dd><a href="#dubai">Dubai <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
-
-      <section class="section about" aria-labelledby="about-title">
-        <h2 id="about-title">What the program covers</h2>
-        <div class="about-body">
-          <p class="lede">Finance, risk management, analytics, technology and global business, taught together. Academic study runs alongside professional certifications, industry-led projects and mentorship from Chief Risk Officers.</p>
-          <dl class="about-list">
-            <div><dt>Specialisation</dt><dd>Financial and non-financial risk management</dd></div>
-            <div><dt>Learning focus</dt><dd>Risk, finance, analytics and AI</dd></div>
-            <div><dt>Taught by</dt><dd>Chief Risk Officers and industry experts</dd></div>
-          </dl>
-        </div>
-      </section>
     </div>
 
-    <section class="section highlights" id="highlights" aria-labelledby="highlights-title">
+    <section class="section overview" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="highlights-head">
-          <h2 id="highlights-title">Program highlights</h2>
+        <div class="head">
+          <span class="eyebrow">About the Programme</span>
+          <h2 id="about-title">A finance programme built around risk</h2>
+          <p>The <strong>PGDM in Applied Finance</strong> integrates finance, risk management, analytics, technology and global business. Academic study runs alongside <strong>FRM® Part I and Part II</strong> preparation, an <strong>EY certification</strong>, industry-led learning and mentorship from <strong>Chief Risk Officers</strong>.</p>
+        </div>
+        <dl class="about-list">
+          <div><dt>Specialisation</dt><dd>Financial and non-financial risk management</dd></div>
+          <div><dt>Learning focus</dt><dd>Risk, finance, analytics and AI</dd></div>
+          <div><dt>Learn from</dt><dd>Chief Risk Officers and industry experts</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section highlights soft" id="highlights" aria-labelledby="highlights-title">
+      <div class="wrap">
+        <div class="head center">
+          <span class="eyebrow">Program Highlights</span>
+          <h2 id="highlights-title">How you learn on the programme</h2>
         </div>
         <dl class="big-figures">
           <div><dt>of learning is assignment-based</dt><dd>50%</dd></div>
@@ -185,22 +189,40 @@
     </section>
 
     <section class="section immersion" id="dubai" aria-labelledby="dubai-title">
-      <div class="wrap immersion-grid">
-        <h2 id="dubai-title">International study immersion in Dubai</h2>
-        <div>
-          <p>Explore Dubai’s global business environment through interactive sessions, industry interactions, case studies and real-world projects. The experience covers international financial markets and practices in financial and enterprise risk management.</p>
-          <p class="fine">Additional fees apply.</p>
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">International Exposure</span>
+          <h2 id="dubai-title">Study immersion in Dubai</h2>
+          <p>Explore global business practices in Dubai and meet industry professionals.</p>
         </div>
+        <ul class="highlights-grid">
+          <li>
+            <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a19 19 0 0 0 18 0m-9 1v2"/></svg></span>
+            <div><h3>Industry exposure</h3><p>Learn through interactive sessions, case studies and real-world projects.</p></div>
+          </li>
+          <li>
+            <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-globe"/></svg></span>
+            <div><h3>Global markets and risk</h3><p>Explore international financial markets and financial and enterprise risk management practices.</p></div>
+          </li>
+          <li>
+            <span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4a3 3 0 0 1 0 6m3 10v-2a5 5 0 0 0-2-4"/></svg></span>
+            <div><h3>Professional networking</h3><p>Gain international perspectives and build a diverse professional network.</p></div>
+          </li>
+        </ul>
+        <p class="fee-note">Additional fees apply to the Dubai immersion.</p>
       </div>
     </section>
 
-    <section class="section curriculum" id="curriculum" aria-labelledby="curriculum-title">
+    <section class="section curriculum soft" id="curriculum" aria-labelledby="curriculum-title">
       <div class="wrap">
-        <div class="curriculum-head">
-          <h2 id="curriculum-title">Curriculum</h2>
-          <p>34 modules over four semesters. Pick an area to see how it builds from term to term.</p>
+        <div class="head">
+          <span class="eyebrow">Curriculum</span>
+          <h2 id="curriculum-title">34 modules across four semesters</h2>
+          <p>Pick an area to see how it builds from term to term.</p>
         </div>
 
+        <div class="legend-bar">
+        <span class="legend-label">Filter by area</span>
         <div class="legend" role="group" aria-label="Highlight modules by area">
           <button type="button" data-domain="risk" aria-pressed="false">Risk management <span class="count"></span></button>
           <button type="button" data-domain="quant" aria-pressed="false">Quant and tools <span class="count"></span></button>
@@ -208,12 +230,20 @@
           <button type="button" data-domain="gov" aria-pressed="false">Governance and control <span class="count"></span></button>
           <button type="button" data-domain="comm" aria-pressed="false">Communication and leadership <span class="count"></span></button>
         </div>
+        </div>
         <p class="sr-only" aria-live="polite" id="legend-status"></p>
 
         <div class="semesters" id="semesters">
-          <section aria-labelledby="sem1">
-            <h3 id="sem1">Semester 1</h3>
-            <ul>
+          <section class="sem" aria-labelledby="sem1">
+            <header class="sem-head">
+              <span class="sem-no" aria-hidden="true">01</span>
+              <div>
+                <h3 id="sem1">Semester 1</h3>
+                <p>Year 1 · Foundations</p>
+              </div>
+              <span class="sem-count">10 modules</span>
+            </header>
+            <ul class="sem-list">
               <li data-domain="finance">Financial Accounting</li>
               <li data-domain="finance">Economics</li>
               <li data-domain="finance">Financial Statement Analysis</li>
@@ -226,9 +256,16 @@
               <li data-domain="quant">MS Excel 1</li>
             </ul>
           </section>
-          <section aria-labelledby="sem2">
-            <h3 id="sem2">Semester 2</h3>
-            <ul>
+          <section class="sem" aria-labelledby="sem2">
+            <header class="sem-head">
+              <span class="sem-no" aria-hidden="true">02</span>
+              <div>
+                <h3 id="sem2">Semester 2</h3>
+                <p>Year 1 · Core risk</p>
+              </div>
+              <span class="sem-count">10 modules</span>
+            </header>
+            <ul class="sem-list">
               <li data-domain="finance">Financial Management</li>
               <li data-domain="quant">AI in Risk</li>
               <li data-domain="gov">Governance, Risk and Compliance</li>
@@ -241,9 +278,16 @@
               <li data-domain="quant">MS Excel 2</li>
             </ul>
           </section>
-          <section aria-labelledby="sem3">
-            <h3 id="sem3">Semester 3</h3>
-            <ul>
+          <section class="sem" aria-labelledby="sem3">
+            <header class="sem-head">
+              <span class="sem-no" aria-hidden="true">03</span>
+              <div>
+                <h3 id="sem3">Semester 3</h3>
+                <p>Year 2 · Specialised risk</p>
+              </div>
+              <span class="sem-count">10 modules</span>
+            </header>
+            <ul class="sem-list">
               <li data-domain="risk">Cybersecurity Risk</li>
               <li data-domain="gov">Internal Audit and Control</li>
               <li data-domain="risk">Emerging Areas of Risk</li>
@@ -256,28 +300,49 @@
               <li data-domain="quant">Advanced Excel and Power BI</li>
             </ul>
           </section>
-          <section aria-labelledby="sem4">
-            <h3 id="sem4">Semester 4</h3>
-            <ul>
+          <section class="sem" aria-labelledby="sem4">
+            <header class="sem-head">
+              <span class="sem-no" aria-hidden="true">04</span>
+              <div>
+                <h3 id="sem4">Semester 4</h3>
+                <p>Year 2 · Capstone</p>
+              </div>
+              <span class="sem-count">4 modules</span>
+            </header>
+            <ul class="sem-list">
               <li data-domain="risk">Cases in Risk Management</li>
               <li data-domain="comm">Effective Leadership Skills</li>
               <li data-domain="comm">Managerial Communication</li>
               <li data-domain="gov">Ethics in Risk Management</li>
             </ul>
+            <p class="sem-note">The final term pulls everything together through case work, leadership and ethics, ahead of placements.</p>
           </section>
         </div>
 
         <div class="value-added">
-          <h3>Value-added courses</h3>
-          <p>EY Certification, IIM Certification, Python, AI in Finance, Advanced Excel, Power BI, NISM Certification and Quantitative Aptitude.</p>
+          <div>
+            <span class="eyebrow eyebrow-light">Beyond the syllabus</span>
+            <h3>Value-added courses</h3>
+          </div>
+          <ul class="addon-list">
+            <li>EY Certification</li>
+            <li>IIM Certification</li>
+            <li>Python</li>
+            <li>AI in Finance</li>
+            <li>Advanced Excel</li>
+            <li>Power BI</li>
+            <li>NISM Certification</li>
+            <li>Quantitative Aptitude</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <div class="wrap">
-      <section class="section careers" id="careers" aria-labelledby="careers-title">
-        <div class="careers-intro">
-          <h2 id="careers-title">Where it leads</h2>
+    <section class="section careers" id="careers" aria-labelledby="careers-title">
+      <div class="wrap">
+        <div class="head center">
+          <span class="eyebrow">Career Outlook</span>
+          <h2 id="careers-title">Where FRM® takes you</h2>
           <p>FRM® holders work in financial risk management and investment roles. Here is what risk professionals told GARP in 2024.</p>
         </div>
         <ul class="bars">
@@ -287,17 +352,114 @@
           <li style="--v:79"><span class="bar-value">79%</span><span class="bar-label">report high career satisfaction</span></li>
         </ul>
         <p class="fine source">Source: GARP 2024 Global Risk Careers Survey, 1,800+ respondents in 118 countries.</p>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section class="section admissions" id="admissions" aria-labelledby="admissions-title">
+    <section class="section placements dark" id="placements" aria-labelledby="placements-title">
       <div class="wrap">
-        <h2 id="admissions-title">Admissions</h2>
+        <div class="head center">
+          <span class="eyebrow">Placement Highlights</span>
+          <h2 id="placements-title">Careers across risk, audit and investment firms</h2>
+        </div>
+        <div class="ctc-grid">
+          <div class="ctc ctc-top"><b>16.4 LPA</b><span>Highest package</span></div>
+          <div class="ctc"><b>10.6 LPA</b><span>Average package</span></div>
+          <div class="ctc"><b>100%</b><span>Placement assistance</span></div>
+        </div>
+        <p class="fine placement-note">CTC includes fixed pay and other benefits. The brochure also lists international placement opportunities.</p>
+
+        <h3 class="dark-sub" id="packages">Top packages by recruiter</h3>
+        <ol class="package-grid">
+            <li class="package-top">
+              <span class="package-logo"><img src="assets/recruiters/federal-bank.png" alt="Federal Bank" width="640" height="106" loading="lazy" decoding="async"></span>
+              <b>16.4 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/india-factoring.png" alt="India Factoring" width="185" height="150" loading="lazy" decoding="async"></span>
+              <b>13 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/morgan-stanley.png" alt="Morgan Stanley" width="640" height="92" loading="lazy" decoding="async"></span>
+              <b>12 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/kmk.png" alt="KMK" width="324" height="126" loading="lazy" decoding="async"></span>
+              <b>10.2 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/knav.png" alt="KNAV" width="246" height="90" loading="lazy" decoding="async"></span>
+              <b>9.5 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/anz.png" alt="ANZ" width="500" height="167" loading="lazy" decoding="async"></span>
+              <b>9 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/eisneramper.png" alt="EisnerAmper" width="640" height="90" loading="lazy" decoding="async"></span>
+              <b>9 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/india-capital.png" alt="India Capital" width="369" height="87" loading="lazy" decoding="async"></span>
+              <b>9 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/blackstone.png" alt="Blackstone" width="383" height="150" loading="lazy" decoding="async"></span>
+              <b>9 <span>LPA</span></b>
+            </li>
+            <li>
+              <span class="package-logo"><img src="assets/recruiters/opus.png" alt="Opus Fund Services" width="400" height="80" loading="lazy" decoding="async"></span>
+              <b>8.5 <span>LPA</span></b>
+            </li>
+        </ol>
+
+        <h3 class="dark-sub" id="recruiters">Recruitment landscape <span>200+ recruiters</span></h3>
+        <ul class="recruiter-logos">
+          <li><img src="assets/recruiters/adp.png" alt="ADP" width="500" height="227" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/kmk.png" alt="KMK" width="324" height="126" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/eisneramper.png" alt="EisnerAmper" width="640" height="90" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/india-factoring.png" alt="India Factoring" width="185" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/mska.png" alt="MSKA &amp; Associates" width="640" height="115" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/benori.png" alt="Benori" width="447" height="108" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/apex.png" alt="Apex Group" width="160" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/bdo.png" alt="BDO" width="284" height="110" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/dovetail.png" alt="Dovetail" width="438" height="231" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/berkadia.png" alt="Berkadia" width="640" height="141" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/beyond-risx.png" alt="Beyond RisX" width="600" height="186" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/crisil.png" alt="CRISIL" width="570" height="243" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/johnson-controls.png" alt="Johnson Controls" width="247" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/opus.png" alt="Opus Fund Services" width="400" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/morgan-stanley.png" alt="Morgan Stanley" width="640" height="92" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/hcltech.png" alt="HCLTech" width="500" height="92" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/knav.png" alt="KNAV" width="246" height="90" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/waystone.png" alt="Waystone" width="640" height="119" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/ssc.png" alt="SS&amp;C" width="278" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/blackstone.png" alt="Blackstone" width="383" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/citco.png" alt="Citco" width="500" height="106" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/bny-mellon.png" alt="BNY Mellon" width="500" height="174" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/india-capital.png" alt="India Capital" width="369" height="87" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/armanino.png" alt="Armanino" width="456" height="138" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/anz.png" alt="ANZ" width="500" height="167" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/london-stock-exchange.png" alt="London Stock Exchange" width="453" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/acuity.png" alt="Acuity Analytics (formerly Acuity Knowledge Partners)" width="640" height="139" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/enfusion.png" alt="Enfusion" width="351" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/sg-analytics.png" alt="Straive SG Analytics" width="462" height="150" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/federal-bank.png" alt="Federal Bank" width="640" height="106" loading="lazy" decoding="async"></li>
+          <li><img src="assets/recruiters/finastra.png" alt="Finastra" width="640" height="93" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section admissions soft" id="admissions" aria-labelledby="admissions-title">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Eligibility &amp; Admission</span>
+          <h2 id="admissions-title">Who can apply and how selection works</h2>
+        </div>
         <div class="admissions-grid">
           <div>
             <h3>Who can apply</h3>
             <ul class="plain-list">
-              <li>A graduate in any discipline with at least 50% marks.</li>
+              <li>A graduate in any discipline with at least <strong>50% marks</strong>.</li>
               <li>A score in CAT, XAT, MAT, ATMA, CMAT or MAH-MBA CET.</li>
               <li>A personal interview with the institute.</li>
             </ul>
@@ -347,30 +509,42 @@
     </section>
 
     <section class="section fees" id="fees" aria-labelledby="fees-title">
-      <div class="wrap fees-grid">
-        <div>
-          <h2 id="fees-title">Fees</h2>
-          <p class="total"><span>Total for two years</span>₹11,89,000</p>
-          <p class="fine">Management sets the due date for each instalment. The ₹10,000 caution deposit is refundable and charged on top of the total.</p>
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Fee Structure</span>
+          <h2 id="fees-title">Clear, instalment-wise fees</h2>
         </div>
-        <ol class="schedule">
-          <li><span>Registration fee</span><b>₹75,000</b></li>
-          <li><span>Instalment I</span><b>₹4,25,000</b></li>
-          <li><span>Instalment II</span><b>₹3,50,000</b></li>
-          <li><span>Instalment III</span><b>₹2,75,000</b></li>
-          <li><span>Instalment IV</span><b>₹64,000</b></li>
-        </ol>
+        <div class="fee-grid">
+          <div class="fee-card">
+            <div class="fee-top"><h3>Programme fees</h3><span>2027–2029 batch</span></div>
+            <ol class="fee-rows">
+              <li class="fee-row"><div><b>Registration fee</b><span>Paid to confirm your seat</span></div><strong>₹75,000</strong></li>
+              <li class="fee-row"><div><b>Instalment I</b><span>Due date set by management</span></div><strong>₹4,25,000</strong></li>
+              <li class="fee-row"><div><b>Instalment II</b><span>Due date set by management</span></div><strong>₹3,50,000</strong></li>
+              <li class="fee-row"><div><b>Instalment III</b><span>Due date set by management</span></div><strong>₹2,75,000</strong></li>
+              <li class="fee-row"><div><b>Instalment IV</b><span>Due date set by management</span></div><strong>₹64,000</strong></li>
+            </ol>
+            <div class="fee-total"><span>Total for two years</span><strong>₹11,89,000</strong></div>
+          </div>
+          <ul class="fee-notes">
+            <li class="card"><h3>Refundable caution deposit</h3><p><strong>₹10,000</strong>, charged on top of the total and refunded at the end of the programme.</p></li>
+            <li class="card"><h3>Dubai immersion</h3><p>The international study immersion in Dubai carries an additional fee.</p></li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section class="section enquire" id="enquire" aria-labelledby="enquire-title">
+
+    <section class="section enquire register" id="enquire" aria-labelledby="enquire-title">
       <div class="wrap enquire-grid">
         <div class="enquire-intro">
-          <h2 id="enquire-title">Get the full programme details</h2>
-          <p>Share your details and our counsellor will send you the brochure, eligibility check, admission dates and fee plan for the 2027–2029 batch.</p>
-          <ul class="plain-list">
-            <li>2-year full-time PGDM with FRM® Part I and Part II</li>
-            <li>EY certification and a study immersion in Dubai</li>
-            <li>60 seats in the 2027–2029 batch</li>
+          <span class="eyebrow eyebrow-light">Enquire Now</span>
+          <h2 id="enquire-title">Interested in the PGDM + FRM® programme?</h2>
+          <p class="lead">Share your details and our counsellor will send you the brochure, eligibility check, admission dates and fee plan for the 2027–2029 batch.</p>
+          <ul class="recap">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>2-year full-time PGDM with FRM® Part I and Part II</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>EY certification and a study immersion in Dubai</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Highest package 16.4 LPA, average 10.6 LPA</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>60 seats in the 2027–2029 batch</li>
           </ul>
         </div>
 
