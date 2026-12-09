@@ -2,9 +2,10 @@
 if (window.__startAnalytics) window.__startAnalytics();
 
 /* ============================================================
-   Semester accordion: all closed by default. Semesters open in
-   row pairs (1 + 2, 3 + 4) so both cards in a row stay level;
-   opening one row closes the other.
+   Semester accordion: all closed by default. On wider screens
+   semesters open in row pairs (1 + 2, 3 + 4) so both cards in a
+   row stay level; on mobile (one column) only the clicked one opens.
+   Opening one closes the rest.
    ============================================================ */
 (() => {
   const items = [...document.querySelectorAll('.acc-item')];
@@ -14,9 +15,10 @@ if (window.__startAnalytics) window.__startAnalytics();
     item.querySelector('.acc-btn').setAttribute('aria-expanded', String(open));
     item.querySelector('.acc-panel').inert = !open;
   };
+  const mobile = window.matchMedia('(max-width: 640px)');
   items.forEach((item, i) => {
-    const partner = items[i ^ 1]; // 0<->1, 2<->3
     item.querySelector('.acc-btn').addEventListener('click', () => {
+      const partner = mobile.matches ? null : items[i ^ 1]; // 0<->1, 2<->3
       const opening = !item.classList.contains('is-open');
       items.forEach(other => { if (other !== item && other !== partner) setOpen(other, false); });
       setOpen(item, opening);
