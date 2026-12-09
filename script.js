@@ -1,30 +1,29 @@
 // Start Google Tag Manager (defined in <head>; loads after page load)
 if (window.__startAnalytics) window.__startAnalytics();
 
-const grid = document.querySelector('#semesters');
-const buttons = [...document.querySelectorAll('.legend button')];
-const status = document.querySelector('#legend-status');
-
-buttons.forEach(button => {
-  const domain = button.dataset.domain;
-  const count = grid.querySelectorAll(`li[data-domain="${domain}"]`).length;
-  button.querySelector('.count').textContent = count;
-
-  button.addEventListener('click', () => {
-    const turningOn = button.getAttribute('aria-pressed') !== 'true';
-    buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
-
-    if (turningOn) {
-      button.setAttribute('aria-pressed', 'true');
-      grid.dataset.focus = domain;
-      const name = button.firstChild.textContent.trim();
-      status.textContent = `Highlighting ${count} ${name.toLowerCase()} modules.`;
-    } else {
-      delete grid.dataset.focus;
-      status.textContent = 'Showing all modules.';
-    }
+/* ============================================================
+   Semester accordion: all closed by default. Semesters open in
+   row pairs (1 + 2, 3 + 4) so both cards in a row stay level;
+   opening one row closes the other.
+   ============================================================ */
+(() => {
+  const items = [...document.querySelectorAll('.acc-item')];
+  const setOpen = (item, open) => {
+    if (!item) return;
+    item.classList.toggle('is-open', open);
+    item.querySelector('.acc-btn').setAttribute('aria-expanded', String(open));
+    item.querySelector('.acc-panel').inert = !open;
+  };
+  items.forEach((item, i) => {
+    const partner = items[i ^ 1]; // 0<->1, 2<->3
+    item.querySelector('.acc-btn').addEventListener('click', () => {
+      const opening = !item.classList.contains('is-open');
+      items.forEach(other => { if (other !== item && other !== partner) setOpen(other, false); });
+      setOpen(item, opening);
+      setOpen(partner, opening);
+    });
   });
-});
+})();
 
 /* ============================================================
    Enquiry form → Google Form → Google Sheet

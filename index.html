@@ -111,8 +111,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=20">
-  <script src="script.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script src="script.js?v=9" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -351,7 +351,7 @@
         <div class="head">
           <span class="eyebrow">04 · Program roadmap</span>
           <h2 id="curriculum-title">Your two years, step by step</h2>
-          <p>34 modules across four semesters, plus a summer internship. Pick an area below to see how it builds from term to term.</p>
+          <p>34 modules across four semesters, plus a summer internship. Open a semester to see its modules.</p>
         </div>
 
         <ol class="roadmap" aria-label="Two-year programme roadmap">
@@ -365,102 +365,107 @@
         <p class="roadmap-note">Running through both years: <strong>FRM® Part I &amp; Part II preparation</strong>, the <strong>EY certification</strong>, <strong>15+ capstone projects</strong>, a research paper and the <a href="#dubai">Dubai immersion</a>.</p>
 
         <h3 class="sub-head">Module by module</h3>
-        <div class="legend-bar">
-        <span class="legend-label">Filter by area</span>
-        <div class="legend" role="group" aria-label="Highlight modules by area">
-          <button type="button" data-domain="risk" aria-pressed="false">Risk management <span class="count"></span></button>
-          <button type="button" data-domain="quant" aria-pressed="false">Quant and tools <span class="count"></span></button>
-          <button type="button" data-domain="finance" aria-pressed="false">Finance and markets <span class="count"></span></button>
-          <button type="button" data-domain="gov" aria-pressed="false">Governance and control <span class="count"></span></button>
-          <button type="button" data-domain="comm" aria-pressed="false">Communication and leadership <span class="count"></span></button>
-        </div>
-        </div>
-        <p class="sr-only" aria-live="polite" id="legend-status"></p>
 
-        <div class="semesters" id="semesters">
-          <section class="sem" aria-labelledby="sem1">
-            <header class="sem-head">
-              <span class="sem-no" aria-hidden="true">01</span>
-              <div>
-                <h3 id="sem1">Semester 1</h3>
-                <p>Year 1 · Foundations</p>
+        <div class="sem-acc" id="semesters">
+          <div class="acc-item">
+            <h3 class="acc-h">
+              <button type="button" class="acc-btn" id="sem1-btn" aria-expanded="false" aria-controls="sem1-panel">
+                <span class="acc-no" aria-hidden="true">01</span>
+                <span class="acc-title"><b>Semester 1</b><small>Year 1 · Foundations</small></span>
+                <span class="acc-count">10 modules</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="sem1-panel" role="region" aria-labelledby="sem1-btn" inert>
+              <div class="acc-inner">
+                <ol class="acc-list">
+                  <li style="--i:0"><span class="mod-no">01</span><span>Financial Accounting</span></li>
+                  <li style="--i:1"><span class="mod-no">02</span><span>Economics</span></li>
+                  <li style="--i:2"><span class="mod-no">03</span><span>Financial Statement Analysis</span></li>
+                  <li style="--i:3"><span class="mod-no">04</span><span>Banking Operations</span></li>
+                  <li style="--i:4"><span class="mod-no">05</span><span>Quantitative Analysis 1</span></li>
+                  <li style="--i:5"><span class="mod-no">06</span><span>Financial Markets and Products 1</span></li>
+                  <li style="--i:6"><span class="mod-no">07</span><span>Foundations of Risk Management</span></li>
+                  <li style="--i:7"><span class="mod-no">08</span><span>Valuations and Risk Models 1</span></li>
+                  <li style="--i:8"><span class="mod-no">09</span><span>Business Communication 1</span></li>
+                  <li style="--i:9"><span class="mod-no">10</span><span>MS Excel 1</span></li>
+                </ol>
               </div>
-              <span class="sem-count">10 modules</span>
-            </header>
-            <ul class="sem-list">
-              <li data-domain="finance">Financial Accounting</li>
-              <li data-domain="finance">Economics</li>
-              <li data-domain="finance">Financial Statement Analysis</li>
-              <li data-domain="finance">Banking Operations</li>
-              <li data-domain="quant">Quantitative Analysis 1</li>
-              <li data-domain="finance">Financial Markets and Products 1</li>
-              <li data-domain="risk">Foundations of Risk Management</li>
-              <li data-domain="quant">Valuations and Risk Models 1</li>
-              <li data-domain="comm">Business Communication 1</li>
-              <li data-domain="quant">MS Excel 1</li>
-            </ul>
-          </section>
-          <section class="sem" aria-labelledby="sem2">
-            <header class="sem-head">
-              <span class="sem-no" aria-hidden="true">02</span>
-              <div>
-                <h3 id="sem2">Semester 2</h3>
-                <p>Year 1 · Core risk</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-h">
+              <button type="button" class="acc-btn" id="sem2-btn" aria-expanded="false" aria-controls="sem2-panel">
+                <span class="acc-no" aria-hidden="true">02</span>
+                <span class="acc-title"><b>Semester 2</b><small>Year 1 · Core risk</small></span>
+                <span class="acc-count">10 modules</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="sem2-panel" role="region" aria-labelledby="sem2-btn" inert>
+              <div class="acc-inner">
+                <ol class="acc-list">
+                  <li style="--i:0"><span class="mod-no">01</span><span>Financial Management</span></li>
+                  <li style="--i:1"><span class="mod-no">02</span><span>AI in Risk</span></li>
+                  <li style="--i:2"><span class="mod-no">03</span><span>Governance, Risk and Compliance</span></li>
+                  <li style="--i:3"><span class="mod-no">04</span><span>Quantitative Analysis 2</span></li>
+                  <li style="--i:4"><span class="mod-no">05</span><span>Valuations and Risk Models 2</span></li>
+                  <li style="--i:5"><span class="mod-no">06</span><span>Financial Markets and Products 2</span></li>
+                  <li style="--i:6"><span class="mod-no">07</span><span>Credit Risk Management 1</span></li>
+                  <li style="--i:7"><span class="mod-no">08</span><span>Risk and Investment Management</span></li>
+                  <li style="--i:8"><span class="mod-no">09</span><span>Business Communication 2</span></li>
+                  <li style="--i:9"><span class="mod-no">10</span><span>MS Excel 2</span></li>
+                </ol>
               </div>
-              <span class="sem-count">10 modules</span>
-            </header>
-            <ul class="sem-list">
-              <li data-domain="finance">Financial Management</li>
-              <li data-domain="quant">AI in Risk</li>
-              <li data-domain="gov">Governance, Risk and Compliance</li>
-              <li data-domain="quant">Quantitative Analysis 2</li>
-              <li data-domain="quant">Valuations and Risk Models 2</li>
-              <li data-domain="finance">Financial Markets and Products 2</li>
-              <li data-domain="risk">Credit Risk Management 1</li>
-              <li data-domain="risk">Risk and Investment Management</li>
-              <li data-domain="comm">Business Communication 2</li>
-              <li data-domain="quant">MS Excel 2</li>
-            </ul>
-          </section>
-          <section class="sem" aria-labelledby="sem3">
-            <header class="sem-head">
-              <span class="sem-no" aria-hidden="true">03</span>
-              <div>
-                <h3 id="sem3">Semester 3</h3>
-                <p>Year 2 · Specialised risk</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-h">
+              <button type="button" class="acc-btn" id="sem3-btn" aria-expanded="false" aria-controls="sem3-panel">
+                <span class="acc-no" aria-hidden="true">03</span>
+                <span class="acc-title"><b>Semester 3</b><small>Year 2 · Specialised risk</small></span>
+                <span class="acc-count">10 modules</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="sem3-panel" role="region" aria-labelledby="sem3-btn" inert>
+              <div class="acc-inner">
+                <ol class="acc-list">
+                  <li style="--i:0"><span class="mod-no">01</span><span>Cybersecurity Risk</span></li>
+                  <li style="--i:1"><span class="mod-no">02</span><span>Internal Audit and Control</span></li>
+                  <li style="--i:2"><span class="mod-no">03</span><span>Emerging Areas of Risk</span></li>
+                  <li style="--i:3"><span class="mod-no">04</span><span>Market Risk Management</span></li>
+                  <li style="--i:4"><span class="mod-no">05</span><span>Current Issues in Financial Markets</span></li>
+                  <li style="--i:5"><span class="mod-no">06</span><span>Credit Risk Management 2</span></li>
+                  <li style="--i:6"><span class="mod-no">07</span><span>Liquidity and Treasury Risk</span></li>
+                  <li style="--i:7"><span class="mod-no">08</span><span>Operational Risk and Resilience</span></li>
+                  <li style="--i:8"><span class="mod-no">09</span><span>Business Communication 3</span></li>
+                  <li style="--i:9"><span class="mod-no">10</span><span>Advanced Excel and Power BI</span></li>
+                </ol>
               </div>
-              <span class="sem-count">10 modules</span>
-            </header>
-            <ul class="sem-list">
-              <li data-domain="risk">Cybersecurity Risk</li>
-              <li data-domain="gov">Internal Audit and Control</li>
-              <li data-domain="risk">Emerging Areas of Risk</li>
-              <li data-domain="risk">Market Risk Management</li>
-              <li data-domain="finance">Current Issues in Financial Markets</li>
-              <li data-domain="risk">Credit Risk Management 2</li>
-              <li data-domain="risk">Liquidity and Treasury Risk</li>
-              <li data-domain="risk">Operational Risk and Resilience</li>
-              <li data-domain="comm">Business Communication 3</li>
-              <li data-domain="quant">Advanced Excel and Power BI</li>
-            </ul>
-          </section>
-          <section class="sem" aria-labelledby="sem4">
-            <header class="sem-head">
-              <span class="sem-no" aria-hidden="true">04</span>
-              <div>
-                <h3 id="sem4">Semester 4</h3>
-                <p>Year 2 · Capstone</p>
+            </div>
+          </div>
+          <div class="acc-item">
+            <h3 class="acc-h">
+              <button type="button" class="acc-btn" id="sem4-btn" aria-expanded="false" aria-controls="sem4-panel">
+                <span class="acc-no" aria-hidden="true">04</span>
+                <span class="acc-title"><b>Semester 4</b><small>Year 2 · Capstone</small></span>
+                <span class="acc-count">4 modules</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc-panel" id="sem4-panel" role="region" aria-labelledby="sem4-btn" inert>
+              <div class="acc-inner">
+                <ol class="acc-list">
+                  <li style="--i:0"><span class="mod-no">01</span><span>Cases in Risk Management</span></li>
+                  <li style="--i:1"><span class="mod-no">02</span><span>Effective Leadership Skills</span></li>
+                  <li style="--i:2"><span class="mod-no">03</span><span>Managerial Communication</span></li>
+                  <li style="--i:3"><span class="mod-no">04</span><span>Ethics in Risk Management</span></li>
+                </ol>
+                <p class="sem-note">The final term pulls everything together through case work, leadership and ethics, ahead of placements.</p>
               </div>
-              <span class="sem-count">4 modules</span>
-            </header>
-            <ul class="sem-list">
-              <li data-domain="risk">Cases in Risk Management</li>
-              <li data-domain="comm">Effective Leadership Skills</li>
-              <li data-domain="comm">Managerial Communication</li>
-              <li data-domain="gov">Ethics in Risk Management</li>
-            </ul>
-            <p class="sem-note">The final term pulls everything together through case work, leadership and ethics, ahead of placements.</p>
-          </section>
+            </div>
+          </div>
         </div>
 
         <div class="value-added">
