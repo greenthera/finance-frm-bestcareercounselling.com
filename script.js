@@ -192,3 +192,27 @@ form.addEventListener('submit', async event => {
     syncButton();
   }
 });
+
+/* ============================================================
+   Jump menu: mark the link for the section in view
+   ============================================================ */
+(() => {
+  const links = [...document.querySelectorAll('.jump-list a')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const setCurrent = id => links.forEach(a => a.setAttribute('aria-current', String(a === byId.get(id))));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setCurrent(entry.target.id);
+        const link = byId.get(entry.target.id);
+        const list = link && link.closest('.jump-list');
+        if (list && list.scrollWidth > list.clientWidth) {
+          const offset = link.getBoundingClientRect().left - list.getBoundingClientRect().left;
+          list.scrollLeft += offset - (list.clientWidth - link.offsetWidth) / 2;
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+})();
