@@ -1,3 +1,6 @@
+// Start Google Tag Manager (defined in <head>; loads after page load)
+if (window.__startAnalytics) window.__startAnalytics();
+
 const grid = document.querySelector('#semesters');
 const buttons = [...document.querySelectorAll('.legend button')];
 const status = document.querySelector('#legend-status');

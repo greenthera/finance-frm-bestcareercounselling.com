@@ -3,6 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Google Tag Manager (deferred: loads after app start + page load) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    window.__startAnalytics = function () {
+      window.__startAnalytics = function () {};
+      function loadGTM() {
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KFNZCKML';
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGTM, { timeout: 3000 });
+        else setTimeout(loadGTM, 1500);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule);
+    };
+  </script>
+  <!-- End Google Tag Manager -->
   <title>PGDM in Applied Finance + FRM® (GARP, USA) + EY | 2027–2029 Admissions</title>
   <meta name="description" content="Two-year full-time PGDM in Applied Finance with FRM® Part I &amp; II (GARP, USA) and EY certification. 34-module risk curriculum, Dubai immersion, 60 seats. Eligibility, admission steps and fees of ₹11,89,000.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -90,9 +112,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=20">
-  <script src="script.js?v=6" defer></script>
+  <script src="script.js?v=7" defer></script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFNZCKML"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
