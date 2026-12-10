@@ -30,15 +30,18 @@ if (window.__startAnalytics) window.__startAnalytics();
 /* ============================================================
    Enquiry form → Google Form → Google Sheet
    ============================================================ */
-const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSft6EJZs-0g2r5Nha8I4rHElvhFc0iHgmi0MZ-bM16XTpzjzA/formResponse";
+// One common form for every landing page; PROGRAM_NAME tells them apart in the sheet
+const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdgll-m3wntZYlBg1wT3-lOfcS7N-9aBcyXaRmBD7cjU-ORmA/formResponse";
+const PROGRAM_NAME = "PGDM Applied Finance + FRM + EY";
 const FORM_FIELDS = {
-  name:          "entry.36945998",   // Full Name
-  mobile:        "entry.1860565201", // Mobile Number
-  email:         "entry.880661021",  // Email Address
-  qualification: "entry.914834201",  // Graduation
-  source:        "entry.1607020955", // Source (UTM / ad / referrer)
-  page:          "entry.681152426",  // Page URL
-  consent:       "entry.1267215537"  // Consent
+  name:          "entry.2107460560", // Full Name
+  mobile:        "entry.250000838",  // Mobile Number
+  email:         "entry.1240051480", // Email Address
+  qualification: "entry.876964505",  // Graduation
+  program:       "entry.1914365715", // Program
+  source:        "entry.915367877",  // Source (UTM / ad / referrer)
+  page:          "entry.1277223238", // Page URL
+  consent:       "entry.1389984059"  // Consent
 };
 
 const WHATSAPP_NUMBER = "918758175187"; // country code + number, digits only
@@ -142,6 +145,7 @@ form.addEventListener('submit', async event => {
     mobile: '+91' + mobileInput.value.trim(),
     email: document.getElementById('email').value.trim(),
     qualification: document.getElementById('qualification').value,
+    program: PROGRAM_NAME,
     source: getSource(),
     page: location.origin + location.pathname,
     consent: 'Agreed to T&C and marketing contact on ' +
