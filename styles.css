@@ -2678,16 +2678,13 @@ section[id] {
   right: 1.1rem;
   bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
   z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .75rem 1rem .75rem .75rem;
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   background: #25d366;
   color: #fff;
-  font-size: .875rem;
-  font-weight: 700;
-  text-decoration: none;
   box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .35);
   transition: transform .2s ease;
 }
@@ -2702,6 +2699,66 @@ section[id] {
 
 .wa-float svg {
   flex: none;
+}
+
+/* Floating share button, 12px above the 52px WhatsApp button */
+.share-float {
+  position: fixed;
+  right: 1.1rem;
+  bottom: calc(1.4rem + 64px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+}
+
+.share-fab {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .35);
+  transition: transform .2s ease;
+}
+
+.share-fab:hover {
+  transform: translateY(-2px);
+}
+
+.share-fab svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Link copied" note to the left of the button */
+.share-note {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  width: max-content;
+  max-width: 230px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transform: translateY(-50%);
+}
+
+.share-note:empty {
+  padding: 0;
 }
 
 /* Responsive */
@@ -2761,17 +2818,14 @@ section[id] {
     padding: 24px 20px;
   }
 
-  .wa-float {
+  .wa-float,
+  .share-float {
     right: .9rem;
-    padding: .75rem;
   }
 
-  .wa-float-label {
-    display: none;
-  }
-
+  /* room for both floating buttons at the end of the page */
   .site-footer {
-    padding-bottom: 5.5rem;
+    padding-bottom: 9.5rem;
   }
 }
 
