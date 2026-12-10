@@ -1817,6 +1817,7 @@ section[id] {
 
 .elig-list strong {
   color: var(--accent-light);
+  white-space: nowrap;
 }
 
 .elig-list span {
@@ -1994,6 +1995,7 @@ section[id] {
   position: relative;
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   column-gap: .75rem;
   align-items: start;
   counter-increment: step;
@@ -3202,5 +3204,60 @@ section[id] {
 
   .glance-grid dd {
     font-size: 14.5px;
+  }
+}
+
+/* Tablet: full-width boards strip, eligibility card and pie card */
+@media (min-width: 641px) and (max-width: 960px) {
+  .about-grid,
+  .admissions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .governance {
+    padding: 22px 24px;
+  }
+
+  .governance ul {
+    display: grid;
+    grid-template-columns: 1.25fr 1.1fr .9fr;
+  }
+
+  .governance li {
+    display: grid;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 15.5px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .governance li + li {
+    border-top: 0;
+    border-left: 1px solid #d9e2f3;
+  }
+
+  .elig-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+  }
+
+  .elig-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  .pie-row {
+    flex-wrap: nowrap;
+    gap: 40px;
+  }
+
+  .pie {
+    margin-inline: 12px 0;
   }
 }
