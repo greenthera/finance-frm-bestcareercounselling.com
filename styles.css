@@ -1617,110 +1617,80 @@ section[id] {
   text-underline-offset: .25em;
 }
 
-/* Dubai immersion: photo mosaic + two-column points */
-.dubai-gallery {
-  position: relative;
+/* Dubai immersion: photos in a row of arches, points below on royal blue */
+.dubai-arches {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 210px);
-  grid-template-areas: "a a b c" "a a e d";
+  grid-template-columns: 1fr 1fr 1.8fr 1fr 1fr;
+  align-items: end;
+  gap: clamp(8px, 1.4vw, 16px);
+  border-bottom: 3px solid var(--accent);
 }
 
-.dubai-gallery figure {
-  position: relative;
+.dubai-arches figure {
+  height: clamp(190px, 25vw, 270px);
   overflow: hidden;
-  margin: 0;
-  border-radius: var(--radius);
-  background: var(--tint-2);
-  box-shadow: 0 16px 34px -22px rgba(15, 35, 90, .7);
+  border-radius: 999px 999px 0 0;
+  background: var(--brand-2);
 }
 
-.dubai-gallery img {
+.dubai-arches figure:nth-child(2),
+.dubai-arches figure:nth-child(4) {
+  height: clamp(245px, 32vw, 350px);
+}
+
+.dubai-arches .arch-main {
+  height: clamp(300px, 39vw, 430px);
+}
+
+.dubai-arches img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .7s ease;
-}
-
-.dubai-gallery figure:hover img {
-  transform: scale(1.06);
-}
-
-.dg-a {
-  grid-area: a;
-}
-
-.dg-b {
-  grid-area: b;
-}
-
-.dg-c {
-  grid-area: c;
-}
-
-.dg-d {
-  grid-area: d;
-}
-
-.dg-e {
-  grid-area: e;
 }
 
 .dubai-points {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 20px;
-  margin-top: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
+  margin-top: 20px;
 }
 
 .dubai-points li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
-  padding: 20px 22px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: 0 10px 28px -22px rgba(15, 35, 90, .45);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  padding-block: 22px;
+}
+
+.dubai-points li:nth-child(n+4) {
+  border-top: 1px solid rgba(255, 255, 255, .16);
 }
 
 .dubai-points .feature-mark {
   flex: none;
   margin: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .dubai-points h3 {
-  color: var(--ink);
   font-size: 17px;
-  line-height: 1.3;
-}
-
-.dubai-points p {
-  margin-top: 4px;
-  font-size: 15px;
-}
-
-@media (hover: hover) {
-  .dubai-points li:hover {
-    transform: translateY(-3px);
-    border-color: #f6d49a;
-    box-shadow: var(--shadow);
-  }
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .immersion .fee-note {
-  margin-top: 20px;
+  margin-top: 16px;
   padding: .75rem 1rem;
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
   border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
   font-size: .88rem;
-  font-weight: 700;
+  font-weight: 600;
+  text-align: center;
 }
 
 /* Careers */
@@ -3122,32 +3092,50 @@ section[id] {
 
 /* Responsive: Dubai immersion */
 @media (max-width: 960px) {
-  .dubai-gallery {
-    grid-template-rows: repeat(2, 170px);
+  .dubai-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .dubai-points li:nth-child(n+3) {
+    border-top: 1px solid rgba(255, 255, 255, .16);
   }
 }
 
+/* mobile: the skyline arch on top, the other four in a row below it */
 @media (max-width: 640px) {
-  .dubai-gallery {
-    gap: 8px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 200px repeat(2, 150px);
-    grid-template-areas: "a a" "b c" "e d";
+  .dubai-arches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 8px;
   }
 
-  .dubai-gallery figure {
-    border-radius: 12px;
+  .dubai-arches figure,
+  .dubai-arches figure:nth-child(2),
+  .dubai-arches figure:nth-child(4) {
+    height: 132px;
+  }
+
+  .dubai-arches .arch-main {
+    grid-column: 1 / -1;
+    order: -1;
+    height: 320px;
   }
 
   .dubai-points {
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 20px;
+    margin-top: 12px;
   }
 
   .dubai-points li {
-    padding: 16px;
-    gap: 14px;
+    padding-block: 14px;
+  }
+
+  .dubai-points li + li {
+    border-top: 1px solid rgba(255, 255, 255, .16);
+  }
+
+  .dubai-points h3 {
+    font-size: 16px;
   }
 }
 
