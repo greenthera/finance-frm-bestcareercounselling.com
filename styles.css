@@ -341,76 +341,8 @@ html {
   display: none;
 }
 
-/* Hero */
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding-block: 96px 104px;
-  background:
-    radial-gradient(900px 480px at 100% 0%, rgba(245, 165, 36, .22), transparent 60%),
-    radial-gradient(800px 480px at 0% 100%, rgba(47, 91, 211, .7), transparent 65%),
-    var(--brand);
-  color: rgba(255, 255, 255, .85);
-}
-
-.hero h1,
-.hero h2 {
-  color: #fff;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 72px);
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--accent-light);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.hero-kicker::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  background: currentColor;
-}
-
 h1 {
   margin-top: 18px;
-}
-
-.h1-main {
-  display: block;
-  font: 700 clamp(44px, 6.4vw, 76px)/1.02 var(--display-font);
-  letter-spacing: -.02em;
-}
-
-.h1-sub {
-  display: block;
-  margin-top: 14px;
-  color: var(--accent-light);
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 700;
-  letter-spacing: -.01em;
-}
-
-.hero-body {
-  margin-top: 22px;
-}
-
-.hero-description {
-  max-width: 34rem;
-  color: rgba(255, 255, 255, .78);
-  font-size: 17px;
-  line-height: 1.65;
 }
 
 .button {
@@ -423,142 +355,244 @@ h1 {
   text-decoration: none;
 }
 
+/* Hero: centred title over soft blue arcs, with the three awards joined in one panel */
+.hero {
+  padding-block: 72px 36px;
+  /* the last 110px match the stats band, so the panel sits across both */
+  background:
+    linear-gradient(var(--tint), var(--tint)) bottom / 100% 110px no-repeat,
+    radial-gradient(circle at 50% 640px, #284fb8 0 300px, #2245a6 301px 470px, #1c3a94 471px 650px, #173180 651px 840px, var(--brand) 841px);
+  color: rgba(255, 255, 255, .9);
+  text-align: center;
+}
+
+.hero-kicker {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin-top: 12px;
+  color: #fff;
+}
+
+.h1-main {
+  display: block;
+  font: 700 clamp(46px, 7.4vw, 92px)/1.02 var(--display-font);
+  letter-spacing: -.03em;
+}
+
+.h1-sub {
+  display: block;
+  margin-top: 14px;
+  color: var(--accent-light);
+  font-size: clamp(20px, 2.6vw, 32px);
+  font-weight: 700;
+}
+
+.hero-description {
+  max-width: 42rem;
+  margin: 20px auto 0;
+  font-size: 17.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
 .hero-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 14px 24px;
-  margin-top: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-top: 28px;
 }
 
 .hero .button {
+  background: var(--accent);
   color: var(--ink);
   font-weight: 800;
-  background: linear-gradient(180deg, var(--accent-light), var(--accent));
-  box-shadow: 0 10px 30px -8px rgba(245, 165, 36, .7), inset 0 -3px 0 rgba(0, 0, 0, .12);
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: background-color .2s ease;
 }
 
 .hero .button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px -8px rgba(245, 165, 36, .8), inset 0 -3px 0 rgba(0, 0, 0, .12);
+  background: var(--accent-light);
 }
 
 .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  padding-block: 10px;
   color: #fff;
   font-weight: 700;
-  text-decoration: none;
-}
-
-.text-link::after {
-  content: "→";
-  color: var(--accent-light);
-  transition: transform .2s ease;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
 }
 
 .text-link:hover {
   color: var(--accent-light);
 }
 
-.text-link:hover::after {
-  transform: translateX(4px);
-}
-
-/* Glance card */
-.glance {
-  position: relative;
+.hero-panel {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 1040px;
+  margin: 52px auto 0;
   overflow: hidden;
-  padding: 30px;
-  border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03));
-  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .6);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: #fff;
+  /* kept short so the stats band below does not cut it off */
+  box-shadow: 0 0 0 1px #d9e2f3, 0 6px 14px -6px rgba(15, 35, 90, .16);
 }
 
-.glance::before {
+.award {
+  position: relative;
+  grid-column: span 2;
+  padding: 30px 32px 28px;
+}
+
+.award + .award {
+  border-left: 1px solid var(--rule);
+}
+
+/* plus sign joining one award to the next */
+.award + .award::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  top: 50%;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 14px 2.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 2.5px 14px no-repeat,
+    var(--accent);
+  box-shadow: 0 0 0 6px #fff;
+  transform: translate(-50%, -50%);
 }
 
-.glance h2 {
-  color: var(--accent-light);
-  font: 700 12px/1.2 "Plus Jakarta Sans", sans-serif;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.award dt {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.glance-fee {
-  display: block;
-  margin: 16px 0 8px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  color: var(--ink);
-  background: linear-gradient(180deg, var(--accent-light), var(--accent));
-  text-decoration: none;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .1);
-  transition: transform .2s ease;
+.award dd {
+  color: var(--brand);
+  font: 700 44px/1.2 var(--display-font);
 }
 
-.glance-fee:hover {
-  transform: translateY(-2px);
+.award .award-note {
+  margin-top: 4px;
+  color: var(--text);
+  font: 600 14.5px/1.45 "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-.glance-fee span {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  opacity: .8;
-}
-
-.glance-fee strong {
+.hero-fact {
   display: flex;
+  flex-wrap: wrap;
+  grid-column: span 2;
   align-items: baseline;
-  justify-content: space-between;
-  color: var(--ink);
-  font: 700 clamp(30px, 3.4vw, 40px)/1.15 var(--display-font);
-}
-
-.glance-fee small {
-  font: 700 18px/1 "Plus Jakarta Sans", sans-serif;
-  transition: transform .2s ease;
-}
-
-.glance-fee:hover small {
-  transform: translate(3px, -3px);
-}
-
-.glance dl>div {
-  display: grid;
-  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
-  gap: 4px 16px;
-  align-items: baseline;
-  padding-block: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
-}
-
-.glance dl>div:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.glance dt {
-  color: rgba(255, 255, 255, .55);
-  font-size: 13px;
-}
-
-.glance dd {
-  color: #fff;
+  justify-content: center;
+  gap: 2px 12px;
+  padding: 16px 24px;
+  background: var(--tint-2);
   font-size: 15px;
+}
+
+.award + .hero-fact {
+  grid-column: span 4;
+}
+
+.hero-fact dt {
+  color: var(--text);
+}
+
+.hero-fact dd {
+  color: var(--ink);
   font-weight: 700;
-  line-height: 1.4;
+}
+
+.hero-fact a {
+  color: var(--brand);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 800;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 960px) {
+  .award {
+    padding-inline: 24px;
+  }
+
+  .award dd {
+    font-size: 36px;
+  }
+
+  .hero-fact,
+  .award + .hero-fact {
+    grid-column: span 3;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 48px 28px;
+  }
+
+  .hero-kicker {
+    font-size: 15px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero .button {
+    width: 100%;
+    max-width: 340px;
+    padding-inline: 14px;
+  }
+
+  .hero-panel {
+    margin-top: 36px;
+  }
+
+  .award,
+  .hero-fact,
+  .award + .hero-fact {
+    grid-column: 1 / -1;
+  }
+
+  .award {
+    padding-block: 26px;
+  }
+
+  .award + .award {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .award + .award::before {
+    top: 0;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-fact + .hero-fact {
+    padding-top: 0;
+  }
 }
 
 /* Key stats band */
@@ -2440,28 +2474,6 @@ section[id] {
     margin: 0;
   }
 
-  .hero-actions {
-    width: 100%;
-  }
-
-  .glance {
-    padding: 22px;
-  }
-
-  .glance dl>div {
-    grid-template-columns: 1fr;
-  }
-
-  .text-link {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .hero-body .button {
-    width: 100%;
-    text-align: center;
-  }
-
   .value-added {
     padding: 24px 20px;
   }
@@ -2598,8 +2610,7 @@ section[id] {
 
 @media (max-width: 640px) {
 
-  .section,
-  .hero {
+  .section {
     padding-block: 48px;
   }
 
@@ -2800,25 +2811,10 @@ section[id] {
 /* Responsive: semester accordion */
 @media (max-width: 960px) {
 
-  /* hero and enquiry stack on tablets (iPad portrait) so the glance card and form get full width */
-  .hero-grid,
+  /* enquiry stacks on tablets (iPad portrait) so the form gets full width */
   .enquire-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-  }
-
-  .hero {
-    padding-block: 64px 72px;
-  }
-
-  .hero-description {
-    max-width: 40rem;
-  }
-
-  .glance {
-    width: 100%;
-    max-width: 560px;
-    justify-self: center;
   }
 
   .enq-form,
@@ -2867,9 +2863,6 @@ section[id] {
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding-block: 48px;
-  }
 
   .sem-acc {
     grid-template-columns: 1fr;
