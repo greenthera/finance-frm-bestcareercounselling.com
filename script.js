@@ -41,7 +41,8 @@ const FORM_FIELDS = {
   program:       "entry.1914365715", // Program
   source:        "entry.915367877",  // Source (UTM / ad / referrer)
   page:          "entry.1277223238", // Page URL
-  consent:       "entry.1389984059"  // Consent
+  consent:       "entry.1389984059", // Consent
+  note:          "entry.1252288678"  // Note (extra fields that only some landing pages have)
 };
 
 const WHATSAPP_NUMBER = "918758175187"; // country code + number, digits only
@@ -149,7 +150,8 @@ form.addEventListener('submit', async event => {
     source: getSource(),
     page: location.origin + location.pathname,
     consent: 'Agreed to T&C and marketing contact on ' +
-      new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+      new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
+    note: '' // no extra fields on this page; elsewhere: 'City: Surat\nWork Experience: 3 years'
   };
 
   const waText =
