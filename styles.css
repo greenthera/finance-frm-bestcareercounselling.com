@@ -1101,11 +1101,34 @@ section[id] {
 }
 
 .governance {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
   background: var(--tint);
 }
 
-.governance h3 {
-  margin-bottom: 8px;
+.governance .feature-mark {
+  width: 64px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.governance .feature-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.governance li {
+  padding-block: 12px;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.governance li + li {
+  border-top: 1px solid #d9e2f3;
 }
 
 .glance-grid {
@@ -1197,9 +1220,9 @@ section[id] {
 }
 
 .garp-lead {
-  margin-bottom: 12px;
+  margin-bottom: 6px;
   color: #fff;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1208,7 +1231,7 @@ section[id] {
 }
 
 .garp p:last-child {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* GARP on tablets: compact logo badge on top, a gold rule, then the text at full width */
@@ -1242,9 +1265,6 @@ section[id] {
     border-top: 1px solid rgba(255, 255, 255, .14);
   }
 
-  .garp-lead {
-    font-size: 17.5px;
-  }
 }
 
 /* Curriculum: semester accordion, value-added band */
@@ -2885,10 +2905,6 @@ section[id] {
     font-size: 10px;
   }
 
-  .garp-lead {
-    font-size: 16px;
-  }
-
   .glance-grid div {
     padding: 16px 18px;
   }
@@ -3063,43 +3079,21 @@ section[id] {
     line-height: 1.5;
   }
 
-  .about-grid .head p:not(.about-lead) {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
   .about-grid .head p strong {
     font-weight: 650;
   }
 
   .governance {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: center;
-    padding: 20px;
-    border-left: 3px solid var(--accent);
-  }
-
-  .governance::before {
-    display: none;
+    gap: 18px;
+    padding: 16px 20px;
   }
 
   .governance .feature-mark {
-    width: 44px;
-    margin: 0;
+    width: 52px;
   }
 
-  .governance h3 {
-    margin: 0;
-    font-size: 17px;
-  }
-
-  .governance p {
-    grid-column: 1 / -1;
-    margin-top: 12px;
-    font-size: 14.5px;
-    line-height: 1.6;
+  .governance li {
+    font-size: 15.5px;
   }
 
   .glance-grid {
