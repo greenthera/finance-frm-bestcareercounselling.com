@@ -1825,7 +1825,7 @@ section[id] {
   font-size: 15px;
 }
 
-/* Assessment pie: sweeps open once when it scrolls into view (script.js) */
+/* Assessment ring chart: sweeps open once when it scrolls into view (script.js) */
 .pie-row {
   display: flex;
   flex-wrap: wrap;
@@ -1838,12 +1838,6 @@ section[id] {
   width: 208px;
   height: 208px;
   margin-inline: auto;
-}
-
-.pie-slices path {
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linejoin: round;
 }
 
 .pie mask circle {
@@ -1871,7 +1865,7 @@ section[id] {
 
 .pie text {
   fill: #fff;
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 800;
   text-anchor: middle;
 }
@@ -2574,6 +2568,44 @@ section[id] {
 
 .foot a:hover {
   text-decoration: underline;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  margin-top: .6rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .6rem 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.share-btn:hover {
+  background: var(--accent-light);
+}
+
+.share-btn .ic {
+  margin: 0;
+  stroke: currentColor;
+}
+
+.share-msg {
+  color: #fff;
+  overflow-wrap: anywhere;
 }
 
 .site-footer :focus-visible {

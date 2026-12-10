@@ -264,3 +264,44 @@ form.addEventListener('submit', async event => {
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
 })();
+
+/* ============================================================
+   Footer share button: the device's own share menu (Web Share API),
+   or copy the link where the browser doesn't support it
+   ============================================================ */
+(() => {
+  const btn = document.querySelector('.share-btn');
+  if (!btn) return;
+  const msg = document.querySelector('.share-msg');
+  // The canonical link, so ad tracking tags in the visitor's URL aren't passed on
+  const data = {
+    title: 'PGDM in Applied Finance + FRM® (GARP, USA) + EY',
+    text: 'Have a look at this 2-year PGDM in Applied Finance with FRM® and EY certification:',
+    url: document.querySelector('link[rel="canonical"]').href
+  };
+  let timer;
+  const say = text => {
+    clearTimeout(timer);
+    msg.textContent = text;
+  };
+
+  btn.addEventListener('click', async () => {
+    say('');
+    if (navigator.share) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (err) {
+        // Closed by the visitor, or a share menu is already open
+        if (err.name === 'AbortError' || err.name === 'InvalidStateError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      say('Link copied');
+      timer = setTimeout(() => say(''), 4000);
+    } catch (_) {
+      say('Copy this link: ' + data.url);
+    }
+  });
+})();
