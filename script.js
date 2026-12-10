@@ -198,6 +198,35 @@ form.addEventListener('submit', async event => {
 });
 
 /* ============================================================
+   Jump menu on tablet and mobile: hamburger open / close
+   ============================================================ */
+(() => {
+  const nav = document.querySelector('.jump');
+  const toggle = nav && nav.querySelector('.jump-toggle');
+  if (!toggle) return;
+  const list = nav.querySelector('.jump-list');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setOpen = open => toggle.setAttribute('aria-expanded', String(open));
+
+  toggle.addEventListener('click', () => {
+    setOpen(!isOpen());
+    if (!isOpen()) return;
+    // If the bar is still low on the screen, scroll just enough to show every link
+    const bar = nav.getBoundingClientRect();
+    const hidden = bar.bottom + list.offsetHeight - window.innerHeight;
+    if (hidden > 0) window.scrollBy({ top: Math.min(hidden, Math.max(bar.top, 0)) });
+  });
+  nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', event => { if (!nav.contains(event.target)) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+
+/* ============================================================
    Jump menu: mark the link for the section in view
    ============================================================ */
 (() => {
