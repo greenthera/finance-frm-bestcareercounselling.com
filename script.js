@@ -198,6 +198,21 @@ form.addEventListener('submit', async event => {
 });
 
 /* ============================================================
+   Assessment pie: sweep open once, when it scrolls into view
+   ============================================================ */
+(() => {
+  const pie = document.querySelector('.pie');
+  if (!pie || !('IntersectionObserver' in window)) return; // stays fully drawn
+  pie.classList.add('is-waiting');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    pie.classList.remove('is-waiting');
+    observer.disconnect();
+  }, { threshold: .5 });
+  observer.observe(pie);
+})();
+
+/* ============================================================
    Jump menu on tablet and mobile: hamburger open / close
    ============================================================ */
 (() => {

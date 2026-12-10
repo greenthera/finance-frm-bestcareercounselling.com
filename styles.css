@@ -1617,15 +1617,6 @@ section[id] {
   text-underline-offset: .25em;
 }
 
-.plain-list li {
-  padding-block: .75rem;
-  border-top: 1px solid var(--rule);
-}
-
-.plain-list li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
 /* Dubai immersion: photo mosaic + two-column points */
 .dubai-gallery {
   position: relative;
@@ -1807,45 +1798,156 @@ section[id] {
   font-size: 18px;
 }
 
-.admissions .plain-list li {
-  padding-block: .75rem;
-  border-top: 1px solid var(--rule);
-}
-
-.admissions .plain-list li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.weights {
+/* Eligibility: the highlighted card */
+.admissions-grid>.elig {
   display: flex;
-  height: 12px;
-  gap: 2px;
-  overflow: hidden;
-  border-radius: 999px;
+  flex-direction: column;
+  border-color: var(--brand);
+  background: radial-gradient(420px 240px at 100% 0%, rgba(47, 91, 211, .75), transparent 70%), var(--brand);
+  box-shadow: 0 24px 44px -26px rgba(15, 35, 90, .8);
 }
 
-.weights span {
-  flex: var(--w) 0 0;
+.elig h3 {
+  color: #fff;
 }
 
-.w-a {
+.elig-list {
+  display: grid;
+  flex: 1;
+}
+
+.elig-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.elig-list svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.elig-list b {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.elig-list strong {
+  color: var(--accent-light);
+}
+
+.elig-list span {
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+}
+
+/* Assessment pie: sweeps open once when it scrolls into view (script.js) */
+.pie-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.pie {
+  flex: none;
+  width: 208px;
+  height: 208px;
+  margin-inline: auto;
+}
+
+.pie-slices path {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pie mask circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 100;
+  stroke-dasharray: 101;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s cubic-bezier(.5, 0, .2, 1);
+}
+
+.pie-labels {
+  transition: opacity .35s ease 1.1s;
+}
+
+.pie.is-waiting mask circle {
+  stroke-dashoffset: 101;
+  transition: none;
+}
+
+.pie.is-waiting .pie-labels {
+  opacity: 0;
+  transition: none;
+}
+
+.pie text {
+  fill: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.pie text.w-c,
+.pie text.w-d {
+  fill: var(--ink);
+}
+
+.pie text.w-d {
+  font-size: 11px;
+}
+
+.pie path.w-a {
+  fill: var(--brand);
+}
+
+.pie path.w-b {
+  fill: var(--brand-3);
+}
+
+.pie path.w-c {
+  fill: #9fb4e6;
+}
+
+.pie path.w-d {
+  fill: var(--accent);
+}
+
+.key.w-a {
   background: var(--brand);
 }
 
-.w-b {
-  background: #2f5bd3;
+.key.w-b {
+  background: var(--brand-3);
 }
 
-.w-c {
+.key.w-c {
   background: #9fb4e6;
 }
 
-.w-d {
+.key.w-d {
   background: var(--accent);
 }
 
 .rows {
-  margin-top: 1rem;
+  flex: 1 1 200px;
 }
 
 .rows div {
